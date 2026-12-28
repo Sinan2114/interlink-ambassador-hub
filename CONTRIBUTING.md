@@ -22,7 +22,14 @@ npx playwright install chromium
 npm run test:browser
 ```
 
-On Linux CI, use `npx playwright install --with-deps chromium` if browser system dependencies are missing. The browser test runner starts a local HTTP server automatically. For static inspection without tests, run `python3 -m http.server 4173 --bind 127.0.0.1` and open http://127.0.0.1:4173. Do not submit real user data or use the production backend for development. Prefer mocked services or a disposable Supabase project; follow [V1-LAUNCH.md](V1-LAUNCH.md) before any live deployment.
+On Linux CI, use `npx playwright install --with-deps chromium` if browser system dependencies are missing. The browser test runner starts a local HTTP server automatically. For interactive local development, start the isolated preview instead of serving the production configuration:
+
+```sh
+npm run preview:mock -- --role guest
+# Alternatively: --role member, --role admin, or --port 4175
+```
+
+Open http://127.0.0.1:4174/ (or the chosen port) and look for the yellow **LOCAL MOCK PREVIEW** banner. The server binds to loopback and replaces the backend client/configuration with local synthetic data. External connections and service workers are disabled. Changes are not persisted, and production signup, real permissions, CAPTCHA and offline behavior are outside this preview. Stop with Ctrl+C. Do not submit real user data or use the production backend for development. Prefer mocked services or a disposable Supabase project; follow [V1-LAUNCH.md](V1-LAUNCH.md) before any live deployment.
 
 ## Quality and review
 

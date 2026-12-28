@@ -24,6 +24,12 @@ Review migration files in their documented order and test in a disposable projec
 
 Run `npm test` and `npm run performance` with Node.js LTS. To run the mocked browser tests, install the same pinned dependency as CI (`npm install --no-save --package-lock=false @playwright/test@1.56.1`), install Chromium with `npx playwright install chromium`, then run `npm run test:browser`. Python 3 is required for the local test server. Browser tests use mocked services, not the production database. Serve via HTTP rather than opening the HTML file directly.
 
+## Contributor preview — no backend account required
+
+Run `npm run preview:mock -- --role guest` (or `member` / `admin`) and open http://127.0.0.1:4174/. This loopback-only preview serves a synthetic version of the actual interface, replaces the Supabase client and configuration with local mocks, and blocks external resource connections. No Supabase credentials or real data are needed. Changes are not persisted; CAPTCHA, offline caching, production authentication and live authorization are not tested here. The admin preview is a mock, not a way to access live admin controls.
+
+Run `npm test` for preview and application unit checks; use the browser tests for UI regression coverage. See [CONTRIBUTING.md](CONTRIBUTING.md) for more detail.
+
 ## Open-source contributions
 
 Community contributions are welcome. See [contribution guidelines](CONTRIBUTING.md) and [open issues](https://github.com/billionaire199/interlink-ambassador-hub/issues) for practical tasks. All contributors are expected to follow the [code of conduct](CODE_OF_CONDUCT.md). Report vulnerabilities privately via [SECURITY.md](SECURITY.md).
