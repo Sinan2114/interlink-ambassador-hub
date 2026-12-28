@@ -1,0 +1,29 @@
+name: Improvement
+description: Suggest a useful improvement to the community project
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or unmet need
+      description: Who would benefit and what is difficult today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed improvement
+      description: Describe a focused, testable change and potential limitations.
+    validations:
+      required: true
+  - type: textarea
+    id: validation
+    attributes:
+      label: How to verify the improvement
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I have checked for similar issues and have not included sensitive information.
+          required: true

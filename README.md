@@ -22,4 +22,12 @@ Review migration files in their documented order and test in a disposable projec
 
 ## Local tests
 
-Install dependencies according to package.json and run npm test, npm run performance and npm run test:browser. Browser tests use mocked services, not the production database. Serve via HTTP rather than opening the HTML file directly.
+Run `npm test` and `npm run performance` with Node.js LTS. To run the mocked browser tests, install the same pinned dependency as CI (`npm install --no-save --package-lock=false @playwright/test@1.56.1`), install Chromium with `npx playwright install chromium`, then run `npm run test:browser`. Python 3 is required for the local test server. Browser tests use mocked services, not the production database. Serve via HTTP rather than opening the HTML file directly.
+
+## Open-source contributions
+
+Community contributions are welcome. See [contribution guidelines](CONTRIBUTING.md) and [open issues](https://github.com/billionaire199/interlink-ambassador-hub/issues) for practical tasks. All contributors are expected to follow the [code of conduct](CODE_OF_CONDUCT.md). Report vulnerabilities privately via [SECURITY.md](SECURITY.md).
+
+## License
+
+Original software and associated technical documentation owned by the project operator are available under the [MIT License](LICENSE). Third-party materials, InterLink branding, and image assets are excluded unless separately authorized; see [NOTICE.md](NOTICE.md). The software license does not grant any official ambassador status or access to the hosted service.
